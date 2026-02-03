@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Walentynka 💖</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #ff4d6d; /* czerwone tło */
+            font-family: 'Arial', sans-serif;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 5px #aa0000;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            font-size: 1.5em;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #fff;
+            color: #ff4d6d;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .valentine-message {
+            text-align: center;
+            font-size: 2em;
+            margin-top: 20px;
+        }
+
+        .kittens {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .kittens img {
+            width: 150px;
+            height: auto;
+            border-radius: 15px;
+            animation: kiss 2s infinite alternate;
+        }
+
+        @keyframes kiss {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(10px); }
+        }
+
+        /* Serduszka i konfetti */
+        .heart, .confetti {
+            position: absolute;
+            font-size: 24px;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Czy zostaniesz moją walentynką? 💌</h1>
+    <div class="button-container">
+        <button id="yesBtn">Tak</button>
+        <button id="noBtn">Nie</button>
+    </div>
+
+    <div id="message" class="valentine-message hidden">
+        Oficjalnie walentynki, kocham cię, Szymuś 💖
+        <div class="kittens">
+            <img src="https://cataas.com/cat/cute/says/Kiss" alt="Koty całujące się 1">
+            <img src="https://cataas.com/cat/cute/says/Love" alt="Koty całujące się 2">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const message = document.getElementById('message');
+
+        // Przycisk "Nie" ucieka
+        noBtn.addEventListener('mouseenter', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Kliknięcie w "Tak"
+        yesBtn.addEventListener('click', () => {
+            document.querySelector('.button-container').classList.add('hidden');
+            message.classList.remove('hidden');
+        });
+
+        // Dodawanie serduszek i konfetti w tle
+        function createHeartOrConfetti() {
+            const elem = document.createElement('div');
+            const isHeart = Math.random() > 0.5;
+            elem.classList.add(isHeart ? 'heart' : 'confetti');
+            elem.textContent = isHeart ? '❤️' : '✨';
+            elem.style.left = Math.random() * window.innerWidth + 'px';
+            elem.style.fontSize = (10 + Math.random() * 30) + 'px';
+            elem.style.animationDuration = (3 + Math.random() * 5) + 's';
+            document.body.appendChild(elem);
+
+            setTimeout(() => {
+                elem.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeartOrConfetti, 200);
+    </script>
+</body>
+</html>
